@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Videolar - BODY ALYY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">BA</div>
+        <div>
+          <div class="site-title">Strong Mind, Strong Body</div>
+          <div class="tagline">Videolar</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="videos.html">Videolar</a>
+        <a href="about.html">Hakkında</a>
+        <a href="contact.html">İletişim</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card" style="margin-top:22px;">
+        <h2>Videolar</h2>
+        <p class="note">Aşağıdaki videolar doğrudan mp4 dosyası olarak sunulmaktadır. Yeni video eklemek için repository'nizdeki <code>/videos</code> klasörüne mp4 yükleyip <code>videos.json</code>'i güncellemeniz yeterlidir.</p>
+
+        <div id="videoGrid" class="video-grid"></div>
+
+        <p class="note" style="margin-top:12px;">Not: Videolar repo'ya eklendiğinde GitHub Pages tarafından sunulur. Büyük dosyalar için alternatif bir barındırma (örn. Cloudflare R2, S3) düşünebilirsiniz.</p>
+      </section>
+
+      <footer class="footer">© 2025 BODY ALYY</footer>
+    </main>
+  </div>
+
+  <script>
+    // videos.json should be in the root and list objects: { "title": "...", "file": "videos/yourfile.mp4", "description": "..." }
+    async function loadVideos(){
+      try{
+        const resp = await fetch('videos.json');
+        if(!resp.ok) throw new Error('videos.json yüklenemedi');
+        const list = await resp.json();
+        const container = document.getElementById('videoGrid');
+        if(!list.length){
+          container.innerHTML = '<p class="note">Henüz video yok.</p>';
+          return;
+        }
+        list.forEach(v=>{
+          const card = document.createElement('div');
+          card.className = 'video-card';
+          card.innerHTML = `<h3 style="color:var(--accent);font-size:15px;margin:6px 0">${v.title}</h3>
+            <video controls preload="metadata">
+              <source src="${v.file}" type="video/mp4">
+              Tarayıcınız video etiketini desteklemiyor.
+            </video>
+            <p class="note" style="margin-top:8px">${v.description || ''}</p>`;
+          container.appendChild(card);
+        });
+      }catch(e){
+        document.getElementById('videoGrid').innerHTML = '<p class="note">Videolar yüklenirken hata oldu veya videos.json bulunamadı.</p>';
+        console.error(e);
+      }
+    }
+    loadVideos();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+[
+  {
+    "title": "Örnek Video - Isınma",
+    "file": "videos/sample.mp4",
+    "description": "Bu bir örnek giriş videosudur. Kendi mp4 dosyanızı /videos klasörüne yükleyin ve bu dosya adını videos.json'da güncelleyin."
+  }
+]
